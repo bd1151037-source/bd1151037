@@ -3,115 +3,344 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>曹亦天 | 資訊專業個人主頁</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Noto Sans TC -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+    <title>鄧氏瓊如 | 個人主頁</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Noto Sans TC', sans-serif; 
+        /* 基礎重設 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        /* 微光暈效果，增加科技感與專業感 */
-        .glow-effect:hover {
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+
+        /* 亮麗淺色漸層背景（純 CSS 柔和流動效果，無 JavaScript） */
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            color: #2d3436;
+            background: linear-gradient(125deg, #ff9a9e 0%, #fecfef 38%, #ffeaa7 72%, #fab1a0 100%);
+            background-size: 250% 250%;
+            animation: sunnyFlow 12s ease infinite;
+        }
+
+        @keyframes sunnyFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 主卡片容器 */
+        .profile-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 32px;
+            padding: 36px 28px 32px;
+            text-align: center;
+            box-shadow:
+                0 20px 45px rgba(255, 118, 117, 0.22),
+                0 4px 12px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 頂部亮麗裝飾彩條 */
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b81, #ff9f43, #feca57, #ff6b81);
+        }
+
+        /* 單一個人生活照區塊 */
+        .avatar-wrapper {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 18px;
+            padding: 4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b81, #ff9f43, #feca57);
+            box-shadow: 0 10px 24px rgba(255, 107, 129, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .avatar-wrapper:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 28px rgba(255, 107, 129, 0.38);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #fff5f7;
+            border: 3px solid #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ff6b81;
+            line-height: 1.4;
+            padding: 8px;
+        }
+
+        /* 姓名與科系標籤 */
+        .name {
+            font-size: 28px;
+            font-weight: 900;
+            color: #1e272e;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .department-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fff0f3, #fff8e7);
+            color: #e84393;
+            border: 1px solid #ffd3de;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        /* 一句話自我介紹 */
+        .bio-box {
+            background: #fff9fb;
+            border: 1px solid #ffe4ec;
+            border-radius: 20px;
+            padding: 15px 18px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .bio-text {
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #4a4a4a;
+            line-height: 1.65;
+        }
+
+        /* 區塊標題 */
+        .section-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #95a5a6;
+            margin-bottom: 12px;
+        }
+
+        /* 興趣標籤群組 */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: transform 0.2s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .tag-pink   { background: #ffeef2; color: #e84393; }
+        .tag-orange { background: #fff3e6; color: #e67e22; }
+        .tag-yellow { background: #fffbe6; color: #d4a017; }
+        .tag-mint   { background: #e8f8f5; color: #16a085; }
+        .tag-purple { background: #f4ecf7; color: #8e44ad; }
+
+        /* 聯繫方式列表 */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: #ffffff;
+            border: 1.5px solid #f1f2f6;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s ease;
+        }
+
+        .contact-item:hover {
+            border-color: #ffb8c6;
+            background: #fffbfc;
+            transform: translateX(4px);
+            box-shadow: 0 6px 16px rgba(255, 107, 129, 0.12);
+        }
+
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-email { background: #ffeef0; color: #ff4757; }
+        .icon-line  { background: #e8f9ee; color: #06c755; }
+        .icon-ig    { background: #f6ecff; color: #c13584; }
+
+        .contact-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #95a5a6;
+            margin-bottom: 1px;
+        }
+
+        .contact-value {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #2d3436;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 頁尾版權 */
+        .footer-note {
+            margin-top: 22px;
+            font-size: 11.5px;
+            color: #b2bec3;
+            font-weight: 500;
         }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6 selection:bg-blue-200 selection:text-blue-900">
+<body>
 
-    <!-- 主容器 -->
-    <main class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden relative border border-slate-100">
-        
-        <!-- 頂部裝飾背景 -->
-        <div class="h-32 sm:h-40 bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400 relative">
-            <!-- 裝飾性科技網格或幾何 (純 CSS) -->
-            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+    <main class="profile-card">
+        <!-- 【個人生活照位置】請將您的照片命名為 photo.jpg 並放在與此 HTML 檔案同一個資料夾中 -->
+        <div class="avatar-wrapper">
+            <div class="avatar-inner">
+                <img src="nhu.jpeg" alt="請放入個人生活照 (nhu.jpeg)">
+            </div>
         </div>
-        
-        <!-- 內容區塊 -->
-        <div class="px-6 sm:px-10 pb-10">
-            <!-- 個人照片 -->
-            <div class="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-14 sm:-mt-16 mb-4">
-                <div class="relative w-full h-full rounded-full border-4 border-white shadow-md overflow-hidden bg-slate-100 flex items-center justify-center">
-                    <!-- 請確保同目錄下有 profire.jpg -->
-                    <img src="profire.jpg" class="w-full h-full object-cover">
-                </div>
-                <!-- 專業標章 icon -->
-                <div class="absolute bottom-1 right-1 bg-white p-1.5 rounded-full shadow-sm border border-slate-100 text-blue-500">
-                    <i class="fa-solid fa-code text-sm"></i>
-                </div>
-            </div>
 
-            <!-- 姓名與系所 -->
-            <div class="text-center mb-6">
-                <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-wide mb-1">曹亦天</h1>
-                <p class="text-sm sm:text-base font-medium text-blue-600">黎明技術學院 數位多媒體系</p>
-            </div>
-
-            <!-- 簡介小語 -->
-            <div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl mb-8 shadow-sm">
-                <p class="text-sm font-medium text-slate-600 leading-relaxed italic">
-                    「喜歡簡單的生活，也希望每天都能學習新的知識，讓自己變得更好。」
-                </p>
-            </div>
-
-            <!-- 專業技能區塊 (新增以呈現資訊專業) -->
-            <div class="mb-8">
-                <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code text-blue-500"></i> 專業技能
-                </h2>
-                <div class="flex flex-wrap gap-2">
-                    <!-- 您可以根據實際情況修改這些技能標籤 -->
-                    <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold border border-blue-100">網頁前端開發</span>
-                    <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold border border-blue-100">數位多媒體應用</span>
-                    <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold border border-blue-100">UI/UX 設計</span>
-                    <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold border border-blue-100">Python 程式設計</span>
-                </div>
-            </div>
-
-            <!-- 聯絡方式 -->
-            <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-                <i class="fa-regular fa-address-card text-blue-500"></i> 聯絡資訊
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <!-- Email -->
-                <a href="mailto:bd1151009@venus.lit.edu.tw" class="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 glow-effect transition-all group col-span-1 sm:col-span-2">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-500 flex items-center justify-center text-lg group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                    <div class="text-left min-w-0">
-                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Email</p>
-                        <p class="text-sm font-bold text-slate-700 truncate">bd1151009@venus.lit.edu.tw</p>
-                    </div>
-                </a>
-
-                <!-- Line ID -->
-                <div class="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-green-400 glow-effect transition-all group">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-500 flex items-center justify-center text-xl group-hover:bg-green-500 group-hover:text-white transition-colors">
-                        <i class="fa-brands fa-line"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Line ID</p>
-                        <p class="text-sm font-bold text-slate-700">areeyaa_2</p>
-                    </div>
-                </div>
-
-                <!-- Instagram -->
-                <a href="https://instagram.com/jan212550" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-white border border-slate-200 hover:border-pink-400 glow-effect transition-all group">
-                    <div class="w-10 h-10 rounded-lg bg-slate-50 text-slate-500 flex items-center justify-center text-xl group-hover:bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 group-hover:text-white transition-colors">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Instagram</p>
-                        <p class="text-sm font-bold text-slate-700">@jan212550</p>
-                    </div>
-                </a>
-            </div>
-            
+        <!-- 姓名與科系 -->
+        <h1 class="name">鄧氏瓊如</h1>
+        <div class="department-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>黎明技術學院 數位多媒體系</span>
         </div>
+
+        <!-- 一句話自我介紹 -->
+        <div class="bio-box">
+            <p class="bio-text">「我的個性開朗、活潑，喜歡美的事物，也很愛學習。」</p>
+        </div>
+
+        <!-- 我的興趣 -->
+        <h2 class="section-title">我的興趣</h2>
+        <div class="interests-grid">
+            <span class="tag tag-pink">😴 睡覺</span>
+            <span class="tag tag-orange">✈️ 和朋友去旅遊</span>
+            <span class="tag tag-yellow">🍜 吃美食</span>
+            <span class="tag tag-purple">👗 穿漂亮衣服</span>
+            <span class="tag tag-mint">💼 做喜歡的工作並賺很多錢</span>
+        </div>
+
+        <!-- 聯繫方式 -->
+        <h2 class="section-title">聯繫方式</h2>
+        <div class="contact-list">
+            <!-- Email -->
+            <a href="mailto:bd1151037@mail.lit.edu.tw" class="contact-item">
+                <div class="contact-icon icon-email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </div>
+                <div class="contact-info">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">bd1151037@mail.lit.edu.tw</span>
+                </div>
+            </a>
+
+            <!-- Line ID -->
+            <div class="contact-item">
+                <div class="contact-icon icon-line">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                </div>
+                <div class="contact-info">
+                    <span class="contact-label">Line ID</span>
+                    <span class="contact-value">nguyennhu0607</span>
+                </div>
+            </div>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/baequynhnhu" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-icon icon-ig">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </div>
+                <div class="contact-info">
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-value">@baequynhnhu</span>
+                </div>
+            </a>
+        </div>
+
+        <p class="footer-note">© 2026 鄧氏瓊如 · Personal Profile</p>
     </main>
+
+</body>
+</html>
